@@ -3,8 +3,8 @@ Contributors:       dontdream
 Tags:               buddypress, directory, members, search, users
 License:            GPLv2 or later
 Requires at least:  6.1
-Tested up to:       6.9
-Stable tag:         5.9
+Tested up to:       7.1
+Stable tag:         6.0
 
 Member search and member directories for BuddyPress and the BuddyBoss Platform.
 
@@ -116,6 +116,8 @@ Standard installation, see [Installing Plugins](https://wordpress.org/support/ar
 
 == Changelog ==
 
+= 6.0 =
+* Security: removed a vulnerability, thanks to *snr* from Wordfence
 = 5.9 =
 * Security: removed a vulnerability, thanks to Marc Montpas from WPScan
 = 5.8.3 =
@@ -449,5 +451,5 @@ Standard installation, see [Installing Plugins](https://wordpress.org/support/ar
 
 == Upgrade Notice ==
 
-= 5.9 =
+= 6.0 =
 Security release, please update immediately!

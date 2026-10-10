@@ -383,7 +383,7 @@ function bps_directory_index ($templates, $slug)
 {
 	$data = bps_get_directory_data ();
 	if (!empty ($data['template']) && $slug == 'members/index')
-		$templates = array ($data['template']. '.php');
+		$templates = array ('members/'. basename ($data['template']). '.php');
 
 	if (bps_debug ())
 	{
@@ -405,7 +405,7 @@ function bps_directory_ajax ($template_path)
 {
 	$data = bps_get_directory_data ();
 	if (!empty ($data['ajax_template']))
-		$template_path = bp_locate_template ($data['ajax_template']. '.php');
+		$template_path = bp_locate_template ('members/'. basename ($data['ajax_template']). '.php');
 
 	if (bps_debug ())
 	{
