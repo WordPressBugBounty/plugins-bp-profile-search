@@ -75,12 +75,33 @@ function bps_error ($code, $data = array ())
 	return false;
 }
 
+add_action ('admin_init', 'bps_register_wpml_strings');
+function bps_register_wpml_strings ()
+{
+	if (!class_exists ('BPML_XProfile'))  return;
+	if (bps_get_option ('wpml_registered', 0))  return;
+
+	foreach (get_posts (array ('post_type' => 'bps_form', 'nopaging' => true)) as $post)
+	{
+		$meta = bps_meta ($post->ID);
+		foreach ($meta['field_code'] as $k => $code)
+		{
+			bps_set_wpml ($post->ID, $code, 'label', $meta['field_label'][$k]);
+			bps_set_wpml ($post->ID, $code, 'comment', $meta['field_desc'][$k]);
+		}
+		bps_set_wpml ($post->ID, '-', 'title', $post->post_title);
+	}
+	bps_set_option ('wpml_registered', 1);
+}
+
 function bps_set_wpml ($form, $code, $key, $value)
 {
-	if (!class_exists ('BPML_XProfile'))  return false;
-	if (empty ($value))  return false;
+	if (empty ($value))  return;
 
-	do_action ('wpml_register_single_string', 'Profile Search', "form {$form} {$code} {$key}", $value);
+	if (class_exists ('BPML_XProfile'))
+		do_action ('wpml_register_single_string', 'Profile Search', "form {$form} {$code} {$key}", $value);
+	else
+		bps_set_option ('wpml_registered', 0);
 }
 
 function bps_wpml ($form, $code, $key, $value)

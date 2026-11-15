@@ -29,6 +29,10 @@ function bps_fields_box ($post)
 	</div>
 	<input type="hidden" id="field_next" value="<?php echo count ($meta['field_code']); ?>" />
 	<p><input id="add_field" type="submit" value="<?php _e('Add Field', 'bp-profile-search'); ?>"></p>
+	<?php if (defined ('ICL_SITEPRESS_VERSION')) { ?>
+		<p><?php _e('To translate this form, use WPML > String Translation (domain Profile Search).', 'bp-profile-search'); ?><br>
+		   <?php _e('This needs WPML Multilingual for BuddyPress and BuddyBoss.', 'bp-profile-search'); ?></p>
+	<?php } ?>
 <?php
 }
 
