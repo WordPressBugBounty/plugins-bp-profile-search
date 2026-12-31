@@ -2,9 +2,9 @@
 Contributors:       dontdream
 Tags:               buddypress, directory, members, search, users
 License:            GPLv2 or later
-Requires at least:  6.1
-Tested up to:       7.1
-Stable tag:         6.1
+Requires at least:  6.8
+Tested up to:       7.2
+Stable tag:         6.2
 
 Member search and member directories for BuddyPress and the BuddyBoss Platform.
 
@@ -116,6 +116,8 @@ Standard installation, see [Installing Plugins](https://wordpress.org/support/ar
 
 == Changelog ==
 
+= 6.2 =
+* Security: removed a vulnerability, thanks to Kang MinSeok via patchstack.com
 = 6.1 =
 * Fixed: registration of form strings upon WPML activation
 = 6.0 =
@@ -131,7 +133,7 @@ Standard installation, see [Installing Plugins](https://wordpress.org/support/ar
 * Added: ability to hide directory
 * See [BP Profile Search 5.8.1](https://dontdream.it/bp-profile-search-5-8-1/) for details
 = 5.8 =
-* Removed a security issue - thanks to *vgo0* via Wordfence
+* Security: removed a vulnerability, thanks to *vgo0* via Wordfence
 = 5.7.5 =
 * Added: *match single* search mode for user groups
 = 5.7.4 =

@@ -65,11 +65,11 @@ function bps_template_info ($template)
 function bps_call_template ($template, $args = array ())
 {
 	$located = bp_locate_template ($template. '.php');
-
 	if ($located === false)
 		return bps_error ('template_not_found', $template);
 
 	$GLOBALS['bps_template_args'][] = $args;
+	ob_start ();
 
 	echo "\n<!-- BP Profile Search ". BPS_VERSION. " $template -->\n";
 	if (bps_debug ())
@@ -82,8 +82,10 @@ function bps_call_template ($template, $args = array ())
 	}
 
 	include $located;
-
 	echo "\n<!-- BP Profile Search end $template -->\n";
+
+	$output = ob_get_clean ();
+	echo str_replace (array ('[', ']'), array ('&#91;', '&#93;'), $output);
 	array_pop ($GLOBALS['bps_template_args']);
 
 	return true;
@@ -99,12 +101,12 @@ function bps_call_form_template ($form, $location)
 	$args = array ($form, $location);
 	$template = bps_valid_template ($meta['template']);
 	$located = bp_locate_template ($template. '.php');
-
 	if ($located === false)
 		return bps_error ('template_not_found', $template);
 
 	$GLOBALS['bps_template_args'][] = $args;
 	$options = isset ($meta['template_options'][$template])? $meta['template_options'][$template]: array ();
+	ob_start ();
 
 	echo "\n<!-- BP Profile Search ". BPS_VERSION. " $template -->\n";
 	if (bps_debug ())
@@ -118,8 +120,10 @@ function bps_call_form_template ($form, $location)
 	}
 
 	include $located;
-
 	echo "\n<!-- BP Profile Search end $template -->\n";
+
+	$output = ob_get_clean ();
+	echo str_replace (array ('[', ']'), array ('&#91;', '&#93;'), $output);
 	array_pop ($GLOBALS['bps_template_args']);
 
 	return true;

@@ -3,13 +3,13 @@
 Plugin Name: BP Profile Search
 Plugin URI: https://dontdream.it/bp-profile-search/
 Description: Member search and member directories for BuddyPress and the BuddyBoss Platform.
-Version: 6.1
+Version: 6.2
 Author: Andrea Tarantini
 Author URI: https://dontdream.it/
 Text Domain: bp-profile-search
 */
 
-define ('BPS_VERSION', '6.1');
+define ('BPS_VERSION', '6.2');
 define ('BPS_PLUGIN_BASENAME', plugin_basename (__FILE__));
 
 add_action ('admin_notices', 'bps_no_buddypress');
